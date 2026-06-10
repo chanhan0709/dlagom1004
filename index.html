@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hondi: 제주 — 같은 시간, 각자의 제주</title>
+<meta name="description" content="보호자는 제주를, 반려견은 자연을. 1:1 전담 가이드와 함께하는 대한민국 최초의 반려견 분리 여행. 4시간, 하루 단 2팀.">
+<meta property="og:title" content="Hondi: 제주 — 같은 시간, 각자의 제주">
+<meta property="og:description" content="보호자는 제주를, 반려견은 자연을. 1:1 전담 프리미엄 반려견 여행.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --basalt:#1f211e;        /* 현무암 */
+  --fog:#edefe9;           /* 안개 */
+  --forest:#3d5a47;        /* 곶자왈 */
+  --forest-deep:#2c4234;
+  --grass:#c2b08a;         /* 억새 */
+  --haze:#8198a3;          /* 바다 안개 */
+  --line:rgba(31,33,30,.14);
+  --serif:'Noto Serif KR',serif;
+  --sans:'Noto Sans KR',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  font-family:var(--sans);
+  color:var(--basalt);
+  background:var(--fog);
+  line-height:1.7;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--forest);outline-offset:3px;border-radius:2px}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---------- header ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:rgba(237,239,233,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.wordmark{font-family:var(--serif);font-weight:700;font-size:1.15rem;letter-spacing:.02em}
+.wordmark span{color:var(--forest)}
+nav.menu{display:flex;gap:28px;font-size:.88rem;font-weight:500}
+nav.menu a{opacity:.75;transition:opacity .2s}
+nav.menu a:hover{opacity:1}
+.nav-cta{
+  font-size:.85rem;font-weight:700;color:var(--fog);
+  background:var(--forest);padding:9px 18px;border-radius:2px;
+  transition:background .2s;
+}
+.nav-cta:hover{background:var(--forest-deep)}
+@media(max-width:720px){nav.menu{display:none}}
+
+/* ---------- hero : split ---------- */
+.hero{padding-top:64px;min-height:92vh;display:flex;flex-direction:column}
+.hero-split{flex:1;display:grid;grid-template-columns:1fr 1fr;position:relative;min-height:560px}
+.hero-side{padding:96px 48px 140px;display:flex;flex-direction:column;justify-content:flex-end}
+.side-owner{background:linear-gradient(180deg,#dfe5e4 0%,#cfd9da 100%)}
+.side-dog{background:linear-gradient(180deg,#dde3d6 0%,#c6d2bd 100%)}
+.side-label{
+  font-size:.78rem;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;margin-bottom:14px;
+}
+.side-owner .side-label{color:var(--haze)}
+.side-dog .side-label{color:var(--forest)}
+.side-title{font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:600;margin-bottom:10px}
+.side-desc{font-size:.92rem;opacity:.72;max-width:34ch}
+.hero-seam{
+  position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);
+  width:1px;background:var(--basalt);opacity:.25;
+}
+.hero-clock{
+  position:absolute;top:88px;left:50%;transform:translateX(-50%);
+  background:var(--basalt);color:var(--fog);
+  font-size:.78rem;font-weight:500;letter-spacing:.14em;
+  padding:8px 16px;border-radius:2px;white-space:nowrap;
+}
+.hero-copy{
+  position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);
+  text-align:center;width:min(92%,820px);pointer-events:none;
+}
+.hero-copy h1{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(2.2rem,6vw,4.4rem);
+  letter-spacing:-.01em;line-height:1.25;
+  text-shadow:0 1px 0 rgba(237,239,233,.5);
+}
+.hero-copy p{margin-top:18px;font-size:clamp(.95rem,1.6vw,1.1rem);font-weight:500;opacity:.8}
+.ridge{position:absolute;bottom:-1px;left:0;right:0;pointer-events:none}
+.ridge svg{width:100%;height:120px}
+@media(max-width:720px){
+  .hero-split{grid-template-columns:1fr;min-height:auto}
+  .hero-side{padding:64px 28px}
+  .side-owner{padding-top:120px}
+  .hero-seam{top:auto;bottom:auto;left:0;right:0;width:auto;height:1px;top:50%}
+  .hero-clock{top:76px}
+  .hero-copy{top:50%}
+  .hero-copy h1{text-shadow:none}
+}
+
+/* ---------- manifesto ---------- */
+.manifesto{background:var(--basalt);color:var(--fog);padding:120px 0}
+.manifesto .eyebrow{color:var(--grass)}
+.manifesto h2{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(1.5rem,3.2vw,2.3rem);line-height:1.6;
+  max-width:24ch;margin-bottom:28px;
+}
+.manifesto p{max-width:58ch;opacity:.78;font-size:1.02rem}
+.manifesto p + p{margin-top:16px}
+.eyebrow{
+  display:block;font-size:.78rem;font-weight:700;
+  letter-spacing:.24em;text-transform:uppercase;
+  color:var(--forest);margin-bottom:22px;
+}
+
+/* ---------- journey ---------- */
+section.block{padding:110px 0}
+h2.block-title{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:14px;
+}
+.block-sub{opacity:.7;max-width:52ch;margin-bottom:56px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.step{background:var(--fog);padding:30px 22px 34px}
+.step time{
+  display:block;font-size:.75rem;font-weight:700;
+  letter-spacing:.16em;color:var(--forest);margin-bottom:12px;
+}
+.step h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+.step p{font-size:.86rem;opacity:.68}
+@media(max-width:920px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* ---------- principles ---------- */
+.principles{background:#e3e6dd}
+.prin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.prin h3{
+  font-family:var(--serif);font-size:1.25rem;font-weight:600;
+  margin-bottom:12px;padding-top:18px;border-top:2px solid var(--basalt);
+}
+.prin strong{display:block;font-size:2rem;font-family:var(--serif);font-weight:700;color:var(--forest);margin-bottom:6px}
+.prin p{font-size:.92rem;opacity:.72}
+@media(max-width:760px){.prin-grid{grid-template-columns:1fr;gap:36px}}
+
+/* ---------- pricing ---------- */
+.price-card{
+  border:1px solid var(--basalt);max-width:680px;margin:0 auto;
+  padding:56px 48px;text-align:center;background:var(--fog);
+}
+.price-card .eyebrow{margin-bottom:14px}
+.price-num{font-family:var(--serif);font-size:clamp(2.6rem,6vw,3.8rem);font-weight:700;line-height:1.1}
+.price-num small{font-size:.4em;font-weight:600;opacity:.6;margin-left:6px}
+.price-meta{margin-top:18px;font-size:.92rem;opacity:.75}
+.price-includes{
+  margin-top:32px;padding-top:28px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;
+  font-size:.86rem;font-weight:500;
+}
+.price-includes li{list-style:none}
+.price-includes li::before{content:"— ";color:var(--forest)}
+.price-note{margin-top:26px;font-size:.8rem;opacity:.55}
+
+/* ---------- CTA ---------- */
+.cta{background:var(--forest-deep);color:var(--fog);text-align:center;padding:120px 0}
+.cta h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.6rem,3.4vw,2.4rem);margin-bottom:14px}
+.cta p{opacity:.8;margin-bottom:40px}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:15px 34px;border-radius:2px;
+  font-weight:700;font-size:.95rem;transition:transform .15s,background .2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-light{background:var(--fog);color:var(--basalt)}
+.btn-line{border:1px solid rgba(237,239,233,.5);color:var(--fog)}
+.btn-line:hover{border-color:var(--fog)}
+
+/* ---------- footer ---------- */
+footer{background:var(--basalt);color:var(--fog);padding:64px 0 40px}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;margin-bottom:48px}
+.foot-slogan{font-family:var(--serif);font-size:1.3rem;font-weight:600}
+.foot-links{display:flex;gap:24px;font-size:.85rem;opacity:.7}
+.foot-base{border-top:1px solid rgba(237,239,233,.15);padding-top:24px;font-size:.78rem;opacity:.5;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="#top">Hondi<span>:</span> 제주</a>
+    <nav class="menu" aria-label="주요 메뉴">
+      <a href="#philosophy">철학</a>
+      <a href="#journey">여정</a>
+      <a href="#principles">원칙</a>
+      <a href="#pricing">요금</a>
+    </nav>
+    <a class="nav-cta" href="#reserve">예약 문의</a>
+  </div>
+</header>
+
+<!-- HERO : 같은 시간, 각자의 제주 -->
+<section class="hero" id="top">
+  <div class="hero-split">
+    <div class="hero-side side-owner">
+      <span class="side-label">보호자의 제주</span>
+      <p class="side-title">미술관, 바다 앞 식당,<br>오래 걷고 싶던 골목</p>
+      <p class="side-desc">출입 제한도, 차에서 기다리는 눈빛도 없이. 미뤄왔던 제주를 온전히 누리는 4시간.</p>
+    </div>
+    <div class="hero-side side-dog">
+      <span class="side-label">반려견의 제주</span>
+      <p class="side-title">오름의 능선, 숲의 냄새,<br>모래를 차며 달리는 해변</p>
+      <p class="side-desc">1:1 전담 가이드와 함께, 이 아이의 기질에 맞게 설계된 자연 속 여행 4시간.</p>
+    </div>
+    <div class="hero-seam" aria-hidden="true"></div>
+    <div class="hero-clock" aria-hidden="true">PM 1:00 ─ PM 5:00 · 같은 시각</div>
+    <div class="hero-copy">
+      <h1>같은 시간,<br>각자의 제주</h1>
+      <p>대한민국 최초의 반려견 분리 여행 · 제주에서 시작합니다</p>
+    </div>
+    <div class="ridge" aria-hidden="true">
+      <!-- 한라산 능선 + 발자국 : 브랜드 로고 모티프 -->
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,120 L0,86 C140,82 260,64 400,52 C520,42 600,18 720,14 C840,18 920,42 1040,52 C1180,64 1300,82 1440,86 L1440,120 Z" fill="#1f211e"/>
+        <g fill="#edefe9" opacity=".85">
+          <circle cx="690" cy="70" r="3.2"/><circle cx="700" cy="64" r="2.4"/>
+          <circle cx="710" cy="70" r="3.2"/><circle cx="700" cy="76" r="4"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="philosophy">
+  <div class="wrap reveal">
+    <span class="eyebrow">Hondi의 생각</span>
+    <h2>"동반 여행"이라는 말 속에,<br>개의 여행은 없었습니다.</h2>
+    <p>관광지의 출입 제한 앞에서 보호자의 동선은 절반으로 줄고, 개는 하루 대부분을 차와 숙소에서 기다립니다. 함께 왔지만, 누구의 여행도 아닌 시간.</p>
+    <p>Hondi는 질문을 바꿉니다. 개에게도 자기만의 여행이 있다면 — 보호자와 반려견이 같은 시간, 각자에게 가장 좋은 제주를 보낼 수 있다면. 우리는 위탁이 아니라 여행을, 보관이 아니라 경험을 설계합니다.</p>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="block" id="journey">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">4시간의 여정</span>
+      <h2 class="block-title">맡기는 순간부터 돌아오는 순간까지</h2>
+      <p class="block-sub">모든 여정은 아이의 기질과 체력에서 출발합니다. 코스는 창업자가 반려견 달곰이와 4년간 직접 걸으며 검증한 제주의 길 위에서만 설계됩니다.</p>
+    </div>
+    <ol class="steps reveal">
+      <li class="step"><time>여행 전</time><h3>사전 성향 상담</h3><p>활동량·사회성·주의사항을 충분히 듣고 기록합니다.</p></li>
+      <li class="step"><time>D-DAY 출발</time><h3>맞춤 코스 확정 · 픽업</h3><p>숙소 앞에서 만나, 오늘의 코스를 함께 확인합니다.</p></li>
+      <li class="step"><time>4시간</time><h3>1:1 전담 여행</h3><p>오름·숲길·해변 — 아이의 속도에 맞춘 자연 속 여행.</p></li>
+      <li class="step"><time>여행 중</time><h3>실시간 리포트</h3><p>사진과 영상으로 지금 이 순간을 보호자에게 전합니다.</p></li>
+      <li class="step"><time>여행 후</time><h3>드롭 · 여행 기록 전달</h3><p>오늘의 여정을 담은 영상 기록과 함께 돌아옵니다.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="block principles" id="principles">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">운영 원칙</span>
+      <h2 class="block-title">프리미엄은 가격이 아니라 원칙에서 나옵니다</h2>
+      <p class="block-sub">더 많이 받지 않는 것. 그것이 Hondi가 품질과 안전을 지키는 방식입니다.</p>
+    </div>
+    <div class="prin-grid reveal">
+      <div class="prin">
+        <strong>1:1</strong>
+        <h3>전담 가이드</h3>
+        <p>다른 개와 합사하지 않습니다. 한 번의 여행에는 오직 한 가족의 반려견과 한 명의 가이드만 있습니다.</p>
+      </div>
+      <div class="prin">
+        <strong>2팀</strong>
+        <h3>하루 최대 운영</h3>
+        <p>하루 두 팀 이상 받지 않습니다. 의도적인 공급 제한이 모든 여정의 밀도와 안전을 보장합니다.</p>
+      </div>
+      <div class="prin">
+        <strong>4년</strong>
+        <h3>직접 검증한 코스</h3>
+        <p>모든 로케이션은 창업자가 반려견 달곰이와 직접 걷고 확인한 곳입니다. 검증되지 않은 길은 안내하지 않습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="block" id="pricing">
+  <div class="wrap">
+    <div class="price-card reveal">
+      <span class="eyebrow">요금</span>
+      <p class="price-num">300,000<small>원 / 4시간</small></p>
+      <p class="price-meta">1:1 전담 가이드 여행 · 하루 최대 2팀</p>
+      <ul class="price-includes">
+        <li>사전 성향 상담</li>
+        <li>맞춤 코스 설계</li>
+        <li>픽업 &amp; 드롭</li>
+        <li>실시간 사진·영상 리포트</li>
+        <li>여행 기록 영상</li>
+      </ul>
+      <p class="price-note">예약은 마이리얼트립과 인스타그램 DM에서 받습니다. 일정 협의 후 확정됩니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="reserve">
+  <div class="wrap reveal">
+    <h2>이번 제주에서는,<br>각자의 가장 좋은 하루를.</h2>
+    <p>2026년 여름, 제주에서 시작합니다. 사전 예약 문의를 받고 있습니다.</p>
+    <div class="cta-row">
+      <a class="btn btn-light" href="https://www.myrealtrip.com" target="_blank" rel="noopener">마이리얼트립에서 예약</a>
+      <a class="btn btn-line" href="https://www.instagram.com" target="_blank" rel="noopener">인스타그램 DM 문의</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <p class="wordmark" style="margin-bottom:10px">Hondi<span style="color:var(--grass)">:</span> 제주</p>
+        <p class="foot-slogan">"오늘은 네가 주인공이야"</p>
+      </div>
+      <div class="foot-links">
+        <a href="#philosophy">철학</a>
+        <a href="#journey">여정</a>
+        <a href="#pricing">요금</a>
+        <a href="#reserve">예약 문의</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Hondi: 제주 · 대표 정찬한 · 제주특별자치도 제주시</span>
+      <span>국내여행업 · 동물운송업 등록 진행 중</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// 스크롤 리빌 (reduced-motion 존중)
+const prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const targets = document.querySelectorAll('.reveal');
+if (prefersReduce || !('IntersectionObserver' in window)) {
+  targets.forEach(el => el.classList.add('on'));
+} else {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: .15 });
+  targets.forEach(el => io.observe(el));
+}
+</script>
+
+</body>
+</html>
